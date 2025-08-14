@@ -1,0 +1,22 @@
+name: Deploy sitio con mi token personal
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Publicar en GitHub Pages usando mi token personal
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          token: ${{ secrets.GitHubActions }} 
+          branch: gh-pages
+          folder: site
+          clean: true
